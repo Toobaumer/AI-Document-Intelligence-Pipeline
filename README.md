@@ -2,6 +2,8 @@
 
 An AI document-intelligence pipeline that transforms raw PDFs into structured, AI-ready knowledge. It parses a PDF, cleans and converts the extracted text into Markdown, derives document metadata, and then uses Gemini 2.5 Flash to generate a summary, topic labels, and key points.
 
+![Upload Interface](docs/screenshots/home.png)
+
 This is the kind of preprocessing pipeline that sits in front of retrieval-augmented generation (RAG) systems, AI knowledge bases, and document-understanding products: raw document in, structured knowledge out.
 
 The service layer is built with NestJS and TypeScript, but the point of the project is the AI pipeline design (extraction, cleaning, structuring, and LLM-based analysis), not the framework. A minimal HTML/CSS/JavaScript frontend is included so the whole pipeline can be tested from a browser, with no separate API client required.
@@ -17,6 +19,9 @@ The service layer is built with NestJS and TypeScript, but the point of the proj
 5. Extracts document metadata (file name, page count, word count, file size)
 6. Sends the cleaned Markdown to Gemini 2.5 Flash and requests a structured JSON response containing a summary, a list of topics, and five key points
 7. Returns everything as one JSON object, rendered live in the browser
+
+![Processing](docs/screenshots/processing.png)
+
 
 ---
 
